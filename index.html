@@ -72,6 +72,68 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 @media (max-width:1060px){.menu{display:none}.burger{display:grid;place-items:center}.nav-r .btn{display:none}}
 @media (max-width:640px){.topbar .hide-sm{display:none}}
 
+/* ===== primeira tela: vitrine dos sistemas ===== */
+.hero.hx{padding-block:34px 0}
+.hx-grid{position:relative;z-index:1;display:grid;grid-template-columns:.92fr 1.3fr;gap:44px;align-items:center}
+.hx-grid>*{min-width:0}
+.hx-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);border:1px solid rgba(0,224,255,.35);background:rgba(0,224,255,.07);border-radius:999px;padding:7px 14px}
+.hx-kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(43,212,154,.7);animation:hxping 1.8s infinite}
+@keyframes hxping{to{box-shadow:0 0 0 10px rgba(43,212,154,0)}}
+.hero.hx h1{font-size:clamp(2.3rem,3.7vw,3.35rem);font-weight:800;margin-top:18px;line-height:1.05}
+.hero.hx .lead{margin-top:16px;font-size:1.06rem;color:var(--muted);max-width:34em}
+.hero.hx .ctas{margin-top:24px}
+.hx-proof{list-style:none;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:start}
+.hx-proof b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.hx-proof span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.hx-stage{position:relative;padding:6px 40px 30px 0}
+.hx-glow{position:absolute;inset:6% 4% 10% 6%;background:radial-gradient(closest-side,rgba(46,168,255,.45),transparent);filter:blur(30px);z-index:0}
+.hx-win{position:relative;z-index:1;border-radius:16px;overflow:hidden;border:1px solid rgba(94,196,255,.35);background:#0b1626;box-shadow:0 50px 100px -40px rgba(0,0,0,.95),0 0 0 6px rgba(46,168,255,.06),0 0 60px -10px rgba(46,168,255,.45);transform:perspective(1800px) rotateY(-7deg) rotateX(2deg);transform-origin:left center;transition:transform .6s}
+.hx-stage:hover .hx-win{transform:perspective(1800px) rotateY(-2deg) rotateX(0)}
+.hx-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#101e33;border-bottom:1px solid var(--line)}
+.hx-bar i{width:10px;height:10px;border-radius:50%;background:#2a3d5c}
+.hx-bar i:nth-child(1){background:#ff6b6b}.hx-bar i:nth-child(2){background:#ffb547}.hx-bar i:nth-child(3){background:#2bd49a}
+.hx-bar span{flex:1;margin:0 10px;font-family:var(--mono);font-size:.74rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-bar em{font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:#ff8a8a;display:flex;align-items:center;gap:6px}
+.hx-bar em::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff6b6b;animation:hxping 1.8s infinite}
+.hx-screens{position:relative;aspect-ratio:16/10}
+.hx-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:block}
+.hx-slide.on{opacity:1;z-index:1}
+.hx-slide img{width:100%;height:100%;object-fit:cover;object-position:left top;transform:scale(1.04);transition:transform 6s ease-out}
+.hx-slide.on img{transform:scale(1)}
+.hx-phone{position:absolute;z-index:2;right:0;bottom:0;width:23%;aspect-ratio:780/1688;border-radius:26px;padding:7px;background:#05080f;border:1px solid #2a3d5c;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 40px -10px rgba(0,224,255,.35);overflow:hidden}
+.hx-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:12px;border-radius:999px;background:#05080f;z-index:2}
+.hx-phone img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;object-position:top;border-radius:20px;opacity:0;transition:opacity .8s}
+.hx-phone img.on{opacity:1}
+.hx-badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;background:rgba(14,32,54,.92);border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 18px 40px -16px rgba(0,0,0,.8);animation:hxfloat 6s ease-in-out infinite}
+.hx-badge b{display:block;font-size:.88rem}
+.hx-badge small{display:block;font-size:.74rem;color:var(--muted)}
+.hx-badge .d{width:10px;height:10px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2);flex:none}
+.hx-badge .d.ok{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.hx-badge.b1{left:-46px;top:30%}
+.hx-badge.b2{left:6%;bottom:2%;animation-delay:-3s}
+@keyframes hxfloat{50%{transform:translateY(-8px)}}
+.hx-tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+.hx-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px 16px;transition:border-color .2s,background .2s}
+.hx-tab b{display:block;font-family:var(--display);font-size:.98rem}
+.hx-tab span{display:block;font-size:.78rem;color:var(--muted);line-height:1.35;margin-top:4px}
+.hx-tab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.hx-tab:hover{border-color:rgba(94,196,255,.5)}
+.hx-tab.on{border-color:var(--accent);background:linear-gradient(180deg,rgba(46,168,255,.16),var(--surface))}
+.hx-tab.on i{animation:hxbar var(--hxt,5s) linear forwards}
+.hx-tab:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+@keyframes hxbar{to{width:100%}}
+.hx-marquee{position:relative;z-index:1;margin-top:44px;border-block:1px solid var(--line);background:var(--bg2);display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hx-marquee ul{list-style:none;margin:0;padding:16px 0;display:flex;flex:none;gap:0;animation:hxmq 60s linear infinite}
+.hx-marquee li{white-space:nowrap;font-weight:700;font-size:.95rem;color:var(--ink);padding:0 22px;display:flex;align-items:center;gap:22px}
+.hx-marquee li::after{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent-2);transform:rotate(45deg)}
+@keyframes hxmq{to{transform:translateX(-100%)}}
+@media (max-width:1100px){.hx-tabs{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){.hx-grid{grid-template-columns:1fr;gap:30px}.hx-stage{padding:0 26px 30px 0}.hx-badge.b1{left:-6px}.hx-win{transform:none}}
+@media (max-width:640px){.hx{padding-top:34px}.hx-proof{grid-template-columns:1fr 1fr 1fr;gap:12px}.hx-proof b{font-size:1.15rem}.hx-proof span{font-size:.74rem}
+  .hx-tabs{grid-template-columns:repeat(6,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:22px}.hx-tab{scroll-snap-align:start}
+  .hx-badge{padding:8px 11px}.hx-badge small{display:none}.hx-badge.b2{display:none}.hx-phone{width:27%;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.hx-marquee ul,.hx-badge,.hx-kicker i,.hx-bar em::before{animation:none}.hx-slide img{transition:none;transform:none}}
+
 /* ===== hero ===== */
 .hero{position:relative;overflow:hidden;padding-block:84px 90px}
 .hero::before{content:"";position:absolute;inset:0;background:
@@ -483,71 +545,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <main id="topo">
   <!-- HERO -->
-  <section class="hero">
-    <img class="wmk" src="data:image/webp;base64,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" alt="" aria-hidden="true">
-    <div class="wrap hero-grid">
-      <div>
-        <a class="badge" href="#sistemas" style="text-decoration:none"><b>Carro-chefe</b> COB 360: cobrança integrada ao Sienge</a>
-        <h1>Tecnologia sob medida que <span class="grad">conecta resultados</span>.</h1>
-        <p class="lead">Desenvolvemos sistemas, aplicativos, sites e plataformas SaaS, e integramos o que sua empresa já usa: Sienge, bancos, Pix, planilhas, notas fiscais e WhatsApp. Sua operação mais rápida, organizada e sob controle.</p>
+  <section class="hero hx">
+    <div class="wrap hx-grid">
+      <div class="hx-copy">
+        <span class="hx-kicker"><i></i>Sistemas prontos para usar · e sob medida</span>
+        <h1>Seis sistemas <span class="grad">prontos para rodar</span> a sua empresa.</h1>
+        <p class="lead">Cobrança integrada ao Sienge, gestão de incorporação, assinatura eletrônica, pós-venda, prospecção e documentos de obra. Funcionando hoje, no computador e no celular. E o que ainda não existe, a gente cria.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20INTEVIA" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-            Diagnóstico gratuito
-          </a>
-          <a class="btn btn-ghost" href="#servicos">Ver todos os serviços</a>
+          <a class="btn btn-primary" href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20ver%20os%20sistemas%20da%20INTEVIA%20funcionando" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Quero ver funcionando</a>
+          <a class="btn btn-ghost" href="#sistemas">Conhecer os sistemas</a>
         </div>
-        <div class="pillars">
-          <div><b>Sob demanda</b><span>feito para o seu processo</span></div>
-          <div><b>Web e mobile</b><span>de qualquer lugar</span></div>
-          <div><b>Integrado</b><span>Sienge, bancos e planilhas</span></div>
-        </div>
+        <ul class="hx-proof">
+          <li><b>6</b><span>sistemas prontos</span></li>
+          <li><b>15 dias</b><span>úteis para o COB 360 operar</span></li>
+          <li><b>Sienge</b><span>bancos, Pix e WhatsApp integrados</span></li>
+        </ul>
       </div>
 
-      <div class="stage" aria-label="Exemplo dos sistemas INTEVIA no notebook e no celular">
-        <div class="laptop">
-          <div class="screen">
-            <div class="ui">
-              <div class="ui-side">
-                <div class="lg"><img src="data:image/webp;base64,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" alt="">INTEVIA</div>
-                <a class="on">Visão geral</a><a>Financeiro</a><a>Contratos</a><a>Documentos</a><a>Integrações</a><a>Relatórios</a>
-              </div>
-              <div class="ui-main">
-                <div class="ui-top"><b>Visão geral · Outubro</b><span>● Sienge sincronizado</span></div>
-                <div class="ui-kpis">
-                  <div class="ui-kpi"><em>Recebido</em><strong>R$ 482 mil</strong><small>▲ 12% no mês</small></div>
-                  <div class="ui-kpi"><em>A receber</em><strong>R$ 1,3 mi</strong><small>▲ 4% no mês</small></div>
-                  <div class="ui-kpi"><em>Inadimplência</em><strong>3,8%</strong><small>▼ 1,2 p.p.</small></div>
-                  <div class="ui-kpi"><em>Documentos</em><strong>184</strong><small>em dia</small></div>
-                </div>
-                <div class="ui-row">
-                  <div class="ui-card"><h5>Fluxo de caixa · 6 meses</h5>
-                    <svg viewBox="0 0 300 120" aria-hidden="true">
-                      <g stroke="#1A2B44"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="60" x2="300" y2="60"/><line x1="0" y1="100" x2="300" y2="100"/></g>
-                      <g fill="#2EA8FF"><rect x="12" y="58" width="22" height="42" rx="3"/><rect x="62" y="48" width="22" height="52" rx="3"/><rect x="112" y="52" width="22" height="48" rx="3"/><rect x="162" y="38" width="22" height="62" rx="3"/><rect x="212" y="30" width="22" height="70" rx="3"/><rect x="262" y="22" width="22" height="78" rx="3"/></g>
-                      <polyline fill="none" stroke="#2BD49A" stroke-width="2.2" points="23,70 73,64 123,62 173,50 223,42 273,30"/>
-                      <circle cx="273" cy="30" r="3.5" fill="#2BD49A"/>
-                    </svg>
-                  </div>
-                  </div>
-              </div>
-            </div>
-          </div>
-          <div class="base"></div>
+      <div class="hx-stage" aria-label="Telas reais dos sistemas INTEVIA">
+        <div class="hx-glow" aria-hidden="true"></div>
+        <div class="hx-win">
+          <div class="hx-bar"><i></i><i></i><i></i><span id="hx-url">intevia.tech · COB 360</span><em>SISTEMA REAL</em></div>
+          <div class="hx-screens"><a class="hx-slide on" href="sistemas/cob360.html" data-i="0" aria-label="COB 360: Cobrança no automático, integrada ao Sienge" tabindex="0"><img src="assets/portfolio/cob/01-inicio.webp" alt="Tela real do COB 360" width="1600" height="1000" fetchpriority="high"></a><a class="hx-slide" href="sistemas/imob360.html" data-i="1" aria-label="Imob360: Mapa de vendas, contratos e financeiro da incorporação" tabindex="-1"><img src="assets/portfolio/imob/03-mapa-vendas.webp" alt="Tela real do Imob360" width="1600" height="1000" decoding="async"></a><a class="hx-slide" href="sistemas/docs.html" data-i="2" aria-label="INTEVIA Docs: Ninguém entra na obra com documento vencido" tabindex="-1"><img src="assets/portfolio/docs/01-painel.webp" alt="Tela real do INTEVIA Docs" width="1600" height="1000" decoding="async"></a><a class="hx-slide" href="sistemas/posvenda.html" data-i="3" aria-label="Pós-venda: Assistência técnica com prazo e garantia sob controle" tabindex="-1"><img src="assets/portfolio/posvenda/01-visao-geral.webp" alt="Tela real do Pós-venda" width="1600" height="1000" decoding="async"></a><a class="hx-slide" href="sistemas/sign.html" data-i="4" aria-label="INTEVIA Sign: Contratos assinados pelo celular, com prova de cada etapa" tabindex="-1"><img src="assets/portfolio/sign/01-painel.webp" alt="Tela real do INTEVIA Sign" width="1600" height="1000" decoding="async"></a><a class="hx-slide" href="sistemas/leads.html" data-i="5" aria-label="INTEVIA Leads: As empresas certas para vender, com nota e próximo passo" tabindex="-1"><img src="assets/portfolio/leads/03-ficha.webp" alt="Tela real do INTEVIA Leads" width="1600" height="1000" decoding="async"></a></div>
         </div>
-        <div class="phone" aria-hidden="true">
-          <div class="notch"></div>
-          <h6>Alertas</h6>
-          <div class="ntf" style="--c:#FFB547"><b>CND Federal vence em 12 dias</b><span>Documentos · Matriz</span></div>
-          <div class="ntf" style="--c:#2BD49A"><b>Pix recebido · R$ 3.250,00</b><span>Baixa automática</span></div>
-          <div class="ntf"><b>Pedido de compra aguardando</b><span>Aprovações · Obra Mirante</span></div>
-        </div>
-        <div class="float" aria-hidden="true">
-          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg></div>
-          <div><b>Boleto conciliado</b><span>banco → Sienge em segundos</span></div>
-        </div>
+        <div class="hx-phone" aria-hidden="true"><div class="hx-notch"></div><img class="on" src="assets/portfolio/posvenda/10-cliente.webp" alt="" width="780" height="1688" decoding="async"><img class="" src="assets/portfolio/sign/10-assinante-convite.webp" alt="" width="780" height="1688" decoding="async"><img class="" src="assets/portfolio/posvenda/11-tecnico.webp" alt="" width="780" height="1688" decoding="async"></div>
+        <div class="hx-badge b1" aria-hidden="true"><span class="d"></span><div><b id="hx-b1t">Régua de cobrança</b><small id="hx-b1s">WhatsApp e e-mail automáticos</small></div></div>
+        <div class="hx-badge b2" aria-hidden="true"><span class="d ok"></span><div><b>Pronto para usar</b><small>implantação feita pela INTEVIA</small></div></div>
       </div>
     </div>
+
+    <div class="wrap">
+      <div class="hx-tabs" role="group" aria-label="Escolha um sistema"><button type="button" class="hx-tab on" data-i="0" aria-pressed="true"><b>COB 360</b><span>Cobrança no automático, integrada ao Sienge</span><i></i></button><button type="button" class="hx-tab" data-i="1" aria-pressed="false"><b>Imob360</b><span>Mapa de vendas, contratos e financeiro da incorporação</span><i></i></button><button type="button" class="hx-tab" data-i="2" aria-pressed="false"><b>INTEVIA Docs</b><span>Ninguém entra na obra com documento vencido</span><i></i></button><button type="button" class="hx-tab" data-i="3" aria-pressed="false"><b>Pós-venda</b><span>Assistência técnica com prazo e garantia sob controle</span><i></i></button><button type="button" class="hx-tab" data-i="4" aria-pressed="false"><b>INTEVIA Sign</b><span>Contratos assinados pelo celular, com prova de cada etapa</span><i></i></button><button type="button" class="hx-tab" data-i="5" aria-pressed="false"><b>INTEVIA Leads</b><span>As empresas certas para vender, com nota e próximo passo</span><i></i></button></div>
+    </div>
+
+    <div class="hx-marquee" aria-label="O que os sistemas fazem"><ul><li>Régua de cobrança no WhatsApp</li><li>Integração oficial com o Sienge</li><li>Mapa de vendas</li><li>Correção, multa e juros automáticos</li><li>Boletos e CNAB</li><li>Conciliação bancária OFX</li><li>Assinatura eletrônica com evidências</li><li>Portal do cliente</li><li>App do técnico offline</li><li>Semáforo de documentos na portaria</li><li>Prospecção na base da Receita</li><li>Painéis da diretoria</li><li>Fluxo de caixa</li><li>Diário de obra</li></ul><ul aria-hidden="true"><li>Régua de cobrança no WhatsApp</li><li>Integração oficial com o Sienge</li><li>Mapa de vendas</li><li>Correção, multa e juros automáticos</li><li>Boletos e CNAB</li><li>Conciliação bancária OFX</li><li>Assinatura eletrônica com evidências</li><li>Portal do cliente</li><li>App do técnico offline</li><li>Semáforo de documentos na portaria</li><li>Prospecção na base da Receita</li><li>Painéis da diretoria</li><li>Fluxo de caixa</li><li>Diário de obra</li></ul></div>
   </section>
 
   <div class="strip">
@@ -1056,6 +1087,30 @@ send.addEventListener('click',function(e){
   buildMsg();
 });
 buildMsg();
+
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.hx-slide')), tabs=[].slice.call(document.querySelectorAll('.hx-tab')),
+      fones=[].slice.call(document.querySelectorAll('.hx-phone img')), url=document.getElementById('hx-url');
+  if(!slides.length) return;
+  var selos=[['Régua de cobrança','WhatsApp e e-mail automáticos'],['Mapa de vendas','cada unidade por andar, em tempo real'],['Semáforo de liberação','quem pode entrar na obra hoje'],['Chamados com prazo','garantia por unidade e por item'],['Assinatura pelo celular','com relatório de evidências'],['Nota do lead','e o próximo passo sugerido']];
+  var nomes=tabs.map(function(t){return t.querySelector('b').textContent}), atual=0, tempo=5000, timer=null,
+      calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.style.setProperty('--hxt', tempo/1000+'s');
+  function mostra(i){
+    atual=(i+slides.length)%slides.length;
+    slides.forEach(function(s,k){var on=k===atual; s.classList.toggle('on',on); s.tabIndex=on?0:-1;});
+    tabs.forEach(function(t,k){var on=k===atual; t.classList.remove('on'); void t.offsetWidth; t.classList.toggle('on',on); t.setAttribute('aria-pressed',on?'true':'false');});
+    fones.forEach(function(f,k){f.classList.toggle('on',k===atual%fones.length);});
+    url.textContent='intevia.tech · '+nomes[atual];
+    var b=selos[atual]; document.getElementById('hx-b1t').textContent=b[0]; document.getElementById('hx-b1s').textContent=b[1];
+  }
+  function roda(){ if(calmo) return; clearInterval(timer); timer=setInterval(function(){mostra(atual+1)},tempo); }
+  tabs.forEach(function(t,k){t.addEventListener('click',function(){mostra(k); roda();});});
+  var palco=document.querySelector('.hx-stage');
+  palco.addEventListener('mouseenter',function(){clearInterval(timer)}); palco.addEventListener('mouseleave',roda);
+  document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):roda()});
+  roda();
+})();
 </script>
 
 </body>
