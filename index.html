@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INTEVIA | Sistemas, Aplicativos e Integrações</title>
-<meta name="description" content="A INTEVIA desenvolve sistemas sob demanda, aplicativos, sites e plataformas SaaS, com integrações ao Sienge, bancos, Pix e planilhas, dashboards e app de Controle de Documentos.">
+<meta name="description" content="A INTEVIA desenvolve sistemas sob demanda, aplicativos, sites e plataformas SaaS, com integrações ao Sienge, bancos, Pix e planilhas, dashboards e os sistemas Imob360, INTEVIA Sign, ObraIVA, Pós-venda imobiliário e INTEVIA Leads.">
 <meta property="og:title" content="INTEVIA | Sistemas & Integrações">
 <meta property="og:description" content="Tecnologia que conecta resultados. Sistemas, aplicativos, sites, SaaS, integrações e dashboards.">
 <meta property="og:type" content="website">
@@ -248,6 +248,26 @@ tr:last-child td{border-bottom:0}
 @media (max-width:1000px){.prods{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.prods{grid-template-columns:1fr}}
 
+/* sistemas */
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sys-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s}
+.sys-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(46,168,255,.55)}
+.sys-card.wide{grid-column:span 2;background:linear-gradient(160deg,var(--accent-soft),var(--surface) 60%);border-color:var(--accent)}
+.sys-top{display:flex;align-items:center;gap:14px}
+.sys-top .k{display:block;font-size:.8rem;font-weight:700;color:var(--accent-2)}
+.sys-card h3{font-size:1.3rem;font-weight:700}
+.sys-card p{color:var(--muted);font-size:.97rem}
+.sys-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.sys-card.wide ul{grid-template-columns:1fr 1fr;gap:8px 22px}
+.sys-card li{display:flex;gap:9px;align-items:baseline}
+.sys-card li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent-2);flex:none;transform:translateY(-2px)}
+.sys-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+.sys-foot a{font-weight:800;color:var(--accent-2);text-decoration:none;white-space:nowrap}
+.sys-foot a:hover{text-decoration:underline}
+.sys-note{margin-top:18px;font-size:.84rem;color:var(--muted)}
+@media (max-width:1000px){.sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.sys{grid-template-columns:1fr;gap:12px}.sys-card.wide{grid-column:auto}.sys-card.wide ul{grid-template-columns:1fr}.sys-card{padding:20px 18px;border-radius:16px}.sys-card h3{font-size:1.1rem}}
+
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .step{border-top:2px solid var(--line);padding-top:22px;min-width:0;position:relative}
@@ -316,7 +336,7 @@ textarea{min-height:100px;resize:vertical}
 
 /* footer */
 footer{border-top:1px solid var(--line);background:var(--bg2);padding-block:56px 30px;margin-top:104px}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:30px}
 .foot>*{min-width:0}
 .foot h4{font-size:.76rem;font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.94rem}
@@ -325,6 +345,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding-block:56px
 .foot p{color:var(--muted);font-size:.94rem;margin-top:16px;max-width:30em}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .legal .slogan{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em}
+@media (max-width:1000px){.foot{grid-template-columns:1fr 1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.foot{grid-template-columns:1fr}}
 
@@ -421,7 +442,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <li><a href="#integracoes">Integrações</a></li>
       <li><a href="#documentos">Documentos</a></li>
       <li><a href="#dashboards">Dashboards</a></li>
-      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#sistemas">Sistemas</a></li>
       <li><a href="#processo">Como trabalhamos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -437,6 +458,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <a href="#integracoes">Integrações</a>
     <a href="#documentos">Controle de Documentos</a>
     <a href="#dashboards">Dashboards</a>
+    <a href="#sistemas">Nossos sistemas</a>
     <a href="#solucoes">Soluções</a>
     <a href="#processo">Como trabalhamos</a>
     <a href="#contato">Contato</a>
@@ -449,7 +471,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <img class="wmk" src="data:image/webp;base64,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" alt="" aria-hidden="true">
     <div class="wrap hero-grid">
       <div>
-        <span class="badge"><b>Novo</b> App de Controle de Documentos para empresas</span>
+        <a class="badge" href="#sistemas" style="text-decoration:none"><b>Novo</b> Imob360, INTEVIA Sign, ObraIVA, Pós-venda e Leads</a>
         <h1>Tecnologia sob medida que <span class="grad">conecta resultados</span>.</h1>
         <p class="lead">Desenvolvemos sistemas, aplicativos, sites e plataformas SaaS, e integramos o que sua empresa já usa: Sienge, bancos, Pix, planilhas, notas fiscais e WhatsApp. Sua operação mais rápida, organizada e sob controle.</p>
         <div class="ctas">
@@ -516,7 +538,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="wrap">
       <span class="t">Atendemos</span>
       <ul class="chips">
-        <li>Construtoras</li><li>Incorporadoras</li><li>Imobiliárias</li><li>Condomínios</li><li>Empresas de serviços</li><li>Indústrias</li><li>Comércio</li><li>Barbearias e clínicas</li>
+        <li>Construtoras</li><li>Incorporadoras</li><li>Loteadoras</li><li>Imobiliárias</li><li>Condomínios</li><li>Empresas de serviços</li><li>Indústrias</li><li>Comércio</li><li>Barbearias e clínicas</li>
       </ul>
     </div>
   </div>
@@ -723,6 +745,80 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
   </section>
 
+  <!-- SISTEMAS -->
+  <section class="block alt" id="sistemas">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Sistemas INTEVIA</span><h2>Cinco sistemas prontos para construtoras, loteadoras e empresas que vendem</h2></div>
+        <p>Plataformas completas, desenvolvidas a partir da rotina real de quem vende imóveis, constrói e atende clientes. Cada uma funciona sozinha ou integrada ao Sienge, aos bancos e ao WhatsApp.</p>
+      </div>
+      <div class="sys">
+        <article class="sys-card wide">
+          <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div><div><span class="k">Loteamentos e incorporação</span><h3>Imob360</h3></div></div>
+          <p>A gestão completa da carteira de quem vende lotes e imóveis: do contrato à última parcela, com o financeiro, a cobrança e os indicadores no mesmo lugar.</p>
+          <ul>
+            <li>Contratos de venda, unidades e clientes</li>
+            <li>Correção, multa e juros calculados como no Sienge</li>
+            <li>Boletos registrados, remessa e retorno CNAB</li>
+            <li>Conciliação bancária por extrato OFX</li>
+            <li>Cobrança com fila do cobrador e régua no WhatsApp</li>
+            <li>Portal do cliente com 2ª via e extrato</li>
+            <li>Painéis gerenciais e relatórios ajustáveis</li>
+            <li>Migração dos dados do Sienge</li>
+          </ul>
+          <div class="sys-foot"><span>Para loteadoras, incorporadoras e construtoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Imob360" target="_blank" rel="noopener">Quero conhecer →</a></div>
+        </article>
+        <article class="sys-card">
+          <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 21h8"/></svg></div><div><span class="k">Assinatura eletrônica</span><h3>INTEVIA Sign</h3></div></div>
+          <p>Contratos e documentos enviados, assinados e guardados sem papel, com prova de cada etapa.</p>
+          <ul>
+            <li>Fluxos em sequência ou em paralelo</li>
+            <li>Confirmação de identidade por código</li>
+            <li>Trilha de auditoria com evidência de cada assinatura</li>
+            <li>Versões do documento e arquivo automático</li>
+            <li>API e webhooks para integrar</li>
+          </ul>
+          <div class="sys-foot"><span>Para qualquer empresa</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Sign" target="_blank" rel="noopener">Quero conhecer →</a></div>
+        </article>
+        <article class="sys-card">
+          <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><div><span class="k">Reforma Tributária</span><h3>ObraIVA</h3></div></div>
+          <p>Mostra, obra por obra e contrato por contrato, como a CBS, o IBS e o split payment afetam a margem e o caixa da construtora.</p>
+          <ul>
+            <li>Simulação por obra e por contrato</li>
+            <li>Comparador de regimes com parecer em PDF</li>
+            <li>Alertas de prazos de opção</li>
+            <li>Obras, contratos e títulos importados do Sienge</li>
+          </ul>
+          <div class="sys-foot"><span>Apoio à decisão, junto com o seu contador</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20ObraIVA" target="_blank" rel="noopener">Quero conhecer →</a></div>
+        </article>
+        <article class="sys-card">
+          <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><span class="k">Assistência técnica</span><h3>Pós-venda imobiliário</h3></div></div>
+          <p>Os chamados de assistência dos clientes organizados do pedido ao reparo, com prazo e garantia sob controle.</p>
+          <ul>
+            <li>Chamados com prazo (SLA), fotos e anexos</li>
+            <li>Garantias por unidade e por item</li>
+            <li>Agenda, equipes e ordens de serviço</li>
+            <li>Portal do cliente e app do técnico que funciona sem internet</li>
+            <li>Avisos por e-mail e WhatsApp</li>
+          </ul>
+          <div class="sys-foot"><span>Para construtoras e incorporadoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20sistema%20de%20P%C3%B3s-venda" target="_blank" rel="noopener">Quero conhecer →</a></div>
+        </article>
+        <article class="sys-card">
+          <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><div><span class="k">Prospecção de clientes</span><h3>INTEVIA Leads</h3></div></div>
+          <p>Encontra empresas para vender, dá uma nota para cada uma e acompanha o contato até o fechamento.</p>
+          <ul>
+            <li>Busca na base pública da Receita por nicho e região</li>
+            <li>Construtoras com obra ativa (CNO)</li>
+            <li>Nota do lead e funil de vendas</li>
+            <li>Contato por e-mail e WhatsApp conectado por QR Code</li>
+          </ul>
+          <div class="sys-foot"><span>Para equipes comerciais B2B</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Leads" target="_blank" rel="noopener">Quero conhecer →</a></div>
+        </article>
+      </div>
+      <p class="sys-note">Todos os sistemas funcionam no computador e no celular, separam os dados de cada empresa e seguem a LGPD.</p>
+    </div>
+  </section>
+
   <!-- SOLUÇÕES -->
   <section class="block" id="solucoes">
     <div class="wrap">
@@ -732,7 +828,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
       <div class="prods">
         <article class="prod hl"><span class="k">Documentos</span><h3>Controle de Documentos</h3><p>Vencimentos, alertas, versões e permissões para os documentos da empresa, das obras e dos fornecedores.</p><code>upload → alerta → renovação</code></article>
-        <article class="prod"><span class="k">Documentos</span><h3>Assinatura digital</h3><p>Contratos enviados para assinatura eletrônica, com trilha de auditoria e arquivo automático.</p><code>contrato → assinatura → arquivo</code></article>
+        <article class="prod"><span class="k">Documentos</span><h3>Assinatura digital</h3><p>Contratos enviados para assinatura eletrônica pelo INTEVIA Sign, com trilha de auditoria e arquivo automático.</p><code>contrato → assinatura → arquivo</code></article>
         <article class="prod"><span class="k">Financeiro</span><h3>Sistema de cobrança</h3><p>Régua de cobrança integrada ao Sienge, com acompanhamento de títulos e da inadimplência.</p><code>Sienge → cobrança → WhatsApp</code></article>
         <article class="prod"><span class="k">Compras</span><h3>App de aprovações</h3><p>Solicitações, pedidos de compra e autorizações de pagamento aprovados pelo celular.</p><code>Sienge API · aprovação mobile</code></article>
         <article class="prod"><span class="k">Fiscal</span><h3>Emissor de NFS-e e boletos</h3><p>Nota fiscal e cobrança emitidas no mesmo passo, com boleto ou Pix registrado no banco.</p><code>NFS-e + bancos + Pix</code></article>
@@ -804,6 +900,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
       <div class="faq">
         <details open><summary>Vocês integram com o sistema que minha empresa já usa?</summary><p>Sim. Trabalhamos com o Sienge, bancos, Pix, boletos, planilhas, emissão de NFS-e e WhatsApp. Para outros sistemas, avaliamos a API disponível já no diagnóstico.</p></details>
+        <details><summary>Quais sistemas prontos a INTEVIA oferece?</summary><p>Imob360 (gestão de loteamentos e incorporação), INTEVIA Sign (assinatura eletrônica), ObraIVA (impacto da Reforma Tributária nas obras), Pós-venda imobiliário (assistência técnica) e INTEVIA Leads (prospecção de clientes), além do Controle de Documentos. Todos podem ser adaptados à sua rotina.</p></details>
+        <details><summary>Já uso o Sienge. Posso usar o Imob360 ou o ObraIVA?</summary><p>Sim. O ObraIVA importa obras, contratos e títulos do Sienge, e o Imob360 traz a migração dos dados do Sienge, com correção, multa e juros calculados da mesma forma.</p></details>
         <details><summary>Vocês fazem sites e aplicativos também?</summary><p>Sim. Desenvolvemos sites institucionais, aplicativos para Android e iPhone e plataformas SaaS completas, todos integráveis aos seus sistemas.</p></details>
         <details><summary>O app de Controle de Documentos funciona no celular?</summary><p>Funciona no computador e no celular. Você consulta, envia e renova documentos de onde estiver, inclusive direto da obra.</p></details>
         <details><summary>Preciso trocar meus sistemas atuais?</summary><p>Não. A ideia é conectar o que você já usa e eliminar o trabalho manual entre um sistema e outro.</p></details>
@@ -844,6 +942,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <option>Outras integrações</option>
             <option>Dashboards</option>
             <option>App de Controle de Documentos</option>
+            <option>Imob360 (loteamentos e incorporação)</option>
+            <option>INTEVIA Sign (assinatura eletrônica)</option>
+            <option>ObraIVA (Reforma Tributária)</option>
+            <option>Pós-venda imobiliário</option>
+            <option>INTEVIA Leads (prospecção)</option>
             <option>Outro assunto</option>
           </select>
         </label>
@@ -864,6 +967,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <p>Sistemas sob demanda, aplicativos, sites, plataformas SaaS, integrações e dashboards para empresas que querem crescer com controle.</p>
       </div>
       <div><h4>Serviços</h4><ul><li><a href="#servicos">Sistemas sob demanda</a></li><li><a href="#servicos">Aplicativos</a></li><li><a href="#servicos">Sites</a></li><li><a href="#servicos">Plataformas SaaS</a></li><li><a href="#dashboards">Dashboards</a></li></ul></div>
+      <div><h4>Sistemas</h4><ul><li><a href="#sistemas">Imob360</a></li><li><a href="#sistemas">INTEVIA Sign</a></li><li><a href="#sistemas">ObraIVA</a></li><li><a href="#sistemas">Pós-venda</a></li><li><a href="#sistemas">INTEVIA Leads</a></li></ul></div>
       <div><h4>Integrações</h4><ul><li><a href="#integracoes">Sienge</a></li><li><a href="#integracoes">Bancos e Pix</a></li><li><a href="#integracoes">Planilhas</a></li><li><a href="#integracoes">NFS-e e WhatsApp</a></li><li><a href="#documentos">Controle de Documentos</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5583988448878" target="_blank" rel="noopener">(83) 98844-8878</a></li><li><a href="https://instagram.com/intevia.sistemas" target="_blank" rel="noopener">@intevia.sistemas</a></li><li><a href="https://www.intevia.tech" target="_blank" rel="noopener">www.intevia.tech</a></li></ul></div>
     </div>
