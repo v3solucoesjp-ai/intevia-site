@@ -265,6 +265,15 @@ tr:last-child td{border-bottom:0}
 .sys-foot a{font-weight:800;color:var(--accent-2);text-decoration:none;white-space:nowrap}
 .sys-foot a:hover{text-decoration:underline}
 .sys-note{margin-top:18px;font-size:.84rem;color:var(--muted)}
+.sys-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1626;margin:2px 0 4px}
+.sys-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top;display:block;transition:transform .4s}
+.sys-card:hover .sys-shot img{transform:scale(1.02)}
+.sys-card.flag .sys-shot img{aspect-ratio:16/7}
+.sys-card.flag .sys-body{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+.sys-card.flag .sys-shot{grid-row:span 2}
+@media (max-width:1000px){.sys-card.flag .sys-body{grid-template-columns:1fr}}
+.sys-more{font-weight:800;color:var(--ink)!important}
+.sys-group{grid-column:1/-1;font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-top:10px}
 .sys-card.flag{grid-column:1/-1;padding:34px 32px;background:radial-gradient(520px 260px at 95% 0%,rgba(0,224,255,.18),transparent 70%),linear-gradient(140deg,#0B3A6E,var(--surface) 70%);box-shadow:0 30px 70px -40px rgba(46,168,255,.7)}
 .sys-card.flag h3{font-size:clamp(1.6rem,3vw,2.2rem)}
 .sys-card.flag p{font-size:1.04rem;color:#C3D4EA;max-width:60em}
@@ -449,7 +458,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <li><a href="#integracoes">Integrações</a></li>
       <li><a href="#documentos">Documentos</a></li>
       <li><a href="#dashboards">Dashboards</a></li>
-      <li><a href="#sistemas">Sistemas</a></li>
+      <li><a href="#sistemas">Portfólio</a></li>
       <li><a href="#processo">Como trabalhamos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -465,7 +474,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <a href="#integracoes">Integrações</a>
     <a href="#documentos">Controle de Documentos</a>
     <a href="#dashboards">Dashboards</a>
-    <a href="#sistemas">Nossos sistemas</a>
+    <a href="#sistemas">Portfólio de sistemas</a>
     <a href="#solucoes">Soluções</a>
     <a href="#processo">Como trabalhamos</a>
     <a href="#contato">Contato</a>
@@ -674,16 +683,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="txt">
         <span class="eyebrow">INTEVIA Docs · Controle de Documentos</span>
         <h2>Nenhum documento vencido. Nenhum arquivo perdido.</h2>
-        <p class="lead">Certidões, alvarás, licenças, contratos, ASOs, documentos de obras e de fornecedores em um só lugar. O app avisa antes de vencer, guarda cada versão e mostra quem acessou o quê.</p>
+        <p class="lead">ASOs, NRs, certidões e contratos de colaboradores, empreiteiras e obras em um só lugar. O sistema avisa antes de vencer, mostra quem pode entrar na obra e registra cada ação.</p>
         <ul class="feat">
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Alertas de vencimento</b><span>Avisos por e-mail e WhatsApp com 30, 15 e 7 dias de antecedência.</span></div></li>
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M4 12h16M4 17h7"/></svg></span><div><b>Controle de versões</b><span>Cada atualização registrada, sem perder o arquivo anterior.</span></div></li>
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Permissões por perfil</b><span>Cada setor e cada obra vê apenas o que precisa.</span></div></li>
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span><div><b>Assinatura digital</b><span>Contratos enviados para assinatura e arquivados automaticamente.</span></div></li>
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Busca rápida</b><span>Por empresa, obra, tipo, fornecedor ou data.</span></div></li>
-          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><div><b>Trilha de auditoria</b><span>Histórico de envios, aprovações e acessos.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Alertas de vencimento</b><span>Aviso por e-mail antes de um documento vencer e links de cobrança por WhatsApp.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg></span><div><b>Semáforo de liberação</b><span>Quem está liberado ou bloqueado para trabalhar, e por quê.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V3h11l3 2v16M3 21h18"/></svg></span><div><b>Consulta na portaria</b><span>Nome ou CPF e a portaria sabe na hora se libera a entrada.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2"/></svg></span><div><b>Exigências por função e obra</b><span>Cada pessoa só precisa dos documentos que se aplicam a ela.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><b>Portal da empreiteira</b><span>A empreiteira envia os documentos e a sua equipe confere em uma fila.</span></div></li>
+          <li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><div><b>Auditoria e relatórios</b><span>Histórico de cada ação e relatórios em Excel e PDF.</span></div></li>
         </ul>
-        <div class="ctas"><a class="btn btn-primary" href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20app%20de%20Controle%20de%20Documentos%20da%20INTEVIA" target="_blank" rel="noopener">Agendar demonstração</a></div>
+        <div class="ctas"><a class="btn btn-primary" href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20app%20de%20Controle%20de%20Documentos%20da%20INTEVIA" target="_blank" rel="noopener">Agendar demonstração</a> <a class="btn btn-ghost" href="sistemas/docs.html">Ver telas e vídeo</a></div>
       </div>
 
       <div class="app" aria-label="Exemplo da tela do app de Controle de Documentos">
@@ -756,13 +765,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <section class="block alt" id="sistemas">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow">Sistemas INTEVIA</span><h2>Seis sistemas prontos para construtoras, loteadoras e empresas que vendem</h2></div>
+        <div><span class="eyebrow">Portfólio · Sistemas prontos</span><h2>Seis sistemas prontos para construtoras, loteadoras e empresas que vendem</h2></div>
         <p>Plataformas completas, desenvolvidas a partir da rotina real de quem vende imóveis, constrói e atende clientes. Cada uma funciona sozinha ou integrada ao Sienge, aos bancos e ao WhatsApp.</p>
       </div>
       <div class="sys">
         <article class="sys-card wide flag">
           <span class="flag-tag">Carro-chefe da INTEVIA</span>
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.5A8 8 0 1 1 21 12z"/><path d="M12 8v8M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5"/></svg></div><div><span class="k">Cobrança integrada ao Sienge</span><h3>COB 360</h3></div></div>
+          <a class="sys-shot" href="sistemas/cob360.html" aria-label="Ver telas e vídeo do COB 360"><img src="assets/portfolio/cob/01-inicio.webp" alt="Tela do COB 360" loading="lazy" width="1600" height="700"></a>
           <p>Automatiza a cobrança de construtoras e incorporadoras que usam o Sienge, sem trocar de sistema nem duplicar dados. O COB 360 lê a carteira pela API oficial do Sienge, classifica cada contrato, dispara a régua de cobrança pelo WhatsApp e mostra a situação dos recebíveis em painéis.</p>
           <ul>
             <li>Integração com o Sienge pela API oficial, sem planilha paralela</li>
@@ -772,10 +782,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <li>Usuários e permissões por perfil</li>
             <li>Em operação em até 15 dias úteis</li>
           </ul>
-          <div class="sys-foot"><span>Para construtoras e incorporadoras que usam o Sienge · os dados continuam no Sienge</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20COB%20360" target="_blank" rel="noopener">Agendar demonstração →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/cob360.html">Ver telas, vídeo e benefícios →</a><span>Para construtoras e incorporadoras que usam o Sienge · os dados continuam no Sienge</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20COB%20360" target="_blank" rel="noopener">Agendar demonstração →</a></div>
         </article>
         <article class="sys-card wide">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div><div><span class="k">Loteamentos e incorporação</span><h3>Imob360</h3></div></div>
+          <a class="sys-shot" href="sistemas/imob360.html" aria-label="Ver telas e vídeo do Imob360"><img src="assets/portfolio/imob/02-painel-empreendimentos-p.webp" alt="Tela do Imob360" loading="lazy" width="720" height="405"></a>
           <p>A gestão completa da carteira de quem vende lotes e imóveis: do contrato à última parcela, com o financeiro, a cobrança e os indicadores no mesmo lugar.</p>
           <ul>
             <li>Contratos de venda, unidades e clientes</li>
@@ -787,34 +798,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <li>Painéis gerenciais e relatórios ajustáveis</li>
             <li>Migração dos dados do Sienge</li>
           </ul>
-          <div class="sys-foot"><span>Para loteadoras, incorporadoras e construtoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Imob360" target="_blank" rel="noopener">Quero conhecer →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/imob360.html">Ver telas, vídeo e benefícios →</a><span>Para loteadoras, incorporadoras e construtoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Imob360" target="_blank" rel="noopener">Quero conhecer →</a></div>
         </article>
         <article class="sys-card">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 21h8"/></svg></div><div><span class="k">Assinatura eletrônica</span><h3>INTEVIA Sign</h3></div></div>
+          <a class="sys-shot" href="sistemas/sign.html" aria-label="Ver telas e vídeo do INTEVIA Sign"><img src="assets/portfolio/sign/01-painel-p.webp" alt="Tela do INTEVIA Sign" loading="lazy" width="720" height="405"></a>
           <p>Contratos e documentos enviados, assinados e guardados sem papel, com prova de cada etapa.</p>
           <ul>
             <li>Fluxos em sequência ou em paralelo</li>
             <li>Confirmação de identidade por código</li>
             <li>Trilha de auditoria com evidência de cada assinatura</li>
-            <li>Versões do documento e arquivo automático</li>
+            <li>Relatório de evidências e verificação pública</li>
             <li>API e webhooks para integrar</li>
           </ul>
-          <div class="sys-foot"><span>Para qualquer empresa</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Sign" target="_blank" rel="noopener">Quero conhecer →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/sign.html">Ver telas, vídeo e benefícios →</a><span>Para qualquer empresa</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Sign" target="_blank" rel="noopener">Quero conhecer →</a></div>
         </article>
         <article class="sys-card">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><div><span class="k">Documentação de obras</span><h3>INTEVIA Docs</h3></div></div>
-          <p>Certidões, alvarás, licenças, ASOs e documentos de obras e fornecedores em um só lugar, com aviso antes de vencer.</p>
+          <a class="sys-shot" href="sistemas/docs.html" aria-label="Ver telas e vídeo do INTEVIA Docs"><img src="assets/portfolio/docs/01-painel-p.webp" alt="Tela do INTEVIA Docs" loading="lazy" width="720" height="405"></a>
+          <p>Documentos de colaboradores, empreiteiras e obras sob controle: quem está liberado ou bloqueado, o que vence em breve e a consulta da portaria em segundos.</p>
           <ul>
-            <li>Alertas de vencimento por e-mail e WhatsApp</li>
-            <li>Controle de versões de cada documento</li>
-            <li>Permissões por setor e por obra</li>
-            <li>Busca por empresa, obra, tipo ou fornecedor</li>
-            <li>Trilha de auditoria de envios e acessos</li>
+            <li>Semáforo de liberação por colaborador</li>
+            <li>Documentos exigidos por função e por obra</li>
+            <li>Alertas de vencimento por e-mail</li>
+            <li>Consulta rápida na portaria</li>
+            <li>Portal da empreiteira e fila de conferência</li>
           </ul>
-          <div class="sys-foot"><span>Para construtoras e incorporadoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Docs" target="_blank" rel="noopener">Quero conhecer →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/docs.html">Ver telas, vídeo e benefícios →</a><span>Para construtoras e incorporadoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Docs" target="_blank" rel="noopener">Quero conhecer →</a></div>
         </article>
         <article class="sys-card">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><span class="k">Assistência técnica</span><h3>Pós-venda imobiliário</h3></div></div>
+          <a class="sys-shot" href="sistemas/posvenda.html" aria-label="Ver telas e vídeo do Pós-venda imobiliário"><img src="assets/portfolio/posvenda/01-visao-geral-p.webp" alt="Tela do Pós-venda imobiliário" loading="lazy" width="720" height="405"></a>
           <p>Os chamados de assistência dos clientes organizados do pedido ao reparo, com prazo e garantia sob controle.</p>
           <ul>
             <li>Chamados com prazo (SLA), fotos e anexos</li>
@@ -823,10 +837,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <li>Portal do cliente e app do técnico que funciona sem internet</li>
             <li>Avisos por e-mail e WhatsApp</li>
           </ul>
-          <div class="sys-foot"><span>Para construtoras e incorporadoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20sistema%20de%20P%C3%B3s-venda" target="_blank" rel="noopener">Quero conhecer →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/posvenda.html">Ver telas, vídeo e benefícios →</a><span>Para construtoras e incorporadoras</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20sistema%20de%20P%C3%B3s-venda" target="_blank" rel="noopener">Quero conhecer →</a></div>
         </article>
         <article class="sys-card">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><div><span class="k">Prospecção de clientes</span><h3>INTEVIA Leads</h3></div></div>
+          <a class="sys-shot" href="sistemas/leads.html" aria-label="Ver telas e vídeo do INTEVIA Leads"><img src="assets/portfolio/leads/02-leads-p.webp" alt="Tela do INTEVIA Leads" loading="lazy" width="720" height="405"></a>
           <p>Encontra empresas para vender, dá uma nota para cada uma e acompanha o contato até o fechamento.</p>
           <ul>
             <li>Busca na base pública da Receita por nicho e região</li>
@@ -834,8 +849,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <li>Nota do lead e funil de vendas</li>
             <li>Contato por e-mail e WhatsApp conectado por QR Code</li>
           </ul>
-          <div class="sys-foot"><span>Para equipes comerciais B2B</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Leads" target="_blank" rel="noopener">Quero conhecer →</a></div>
+          <div class="sys-foot"><a class="sys-more" href="sistemas/leads.html">Ver telas, vídeo e benefícios →</a><span>Para equipes comerciais B2B</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20INTEVIA%20Leads" target="_blank" rel="noopener">Quero conhecer →</a></div>
         </article>
+        <p class="sys-group">Sob demanda</p>
         <article class="sys-card" style="grid-column:1/-1">
           <div class="sys-top"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div><span class="k">Sob demanda</span><h3>O seu sistema</h3></div></div>
           <p>Não encontrou o que precisa? Criamos o sistema do jeito do seu processo, com as mesmas integrações e o mesmo cuidado dos nossos produtos.</p>
@@ -847,7 +863,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <div class="sys-foot"><span>Para qualquer empresa</span><a href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20quero%20um%20sistema%20sob%20medida" target="_blank" rel="noopener">Falar com a gente →</a></div>
         </article>
       </div>
-      <p class="sys-note">Todos os sistemas funcionam no computador e no celular, separam os dados de cada empresa e seguem a LGPD.</p>
+      <p class="sys-note">Todos os sistemas funcionam no computador e no celular, separam os dados de cada empresa e seguem a LGPD. As telas mostram dados fictícios de demonstração.</p>
     </div>
   </section>
 
@@ -999,7 +1015,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <p>Sistemas sob demanda, aplicativos, sites, plataformas SaaS, integrações e dashboards para empresas que querem crescer com controle.</p>
       </div>
       <div><h4>Serviços</h4><ul><li><a href="#servicos">Sistemas sob demanda</a></li><li><a href="#servicos">Aplicativos</a></li><li><a href="#servicos">Sites</a></li><li><a href="#servicos">Plataformas SaaS</a></li><li><a href="#dashboards">Dashboards</a></li></ul></div>
-      <div><h4>Sistemas</h4><ul><li><a href="#sistemas">COB 360</a></li><li><a href="#sistemas">Imob360</a></li><li><a href="#sistemas">INTEVIA Sign</a></li><li><a href="#sistemas">Pós-venda</a></li><li><a href="#sistemas">INTEVIA Leads</a></li><li><a href="#documentos">INTEVIA Docs</a></li></ul></div>
+      <div><h4>Sistemas</h4><ul><li><a href="sistemas/cob360.html">COB 360</a></li><li><a href="sistemas/imob360.html">Imob360</a></li><li><a href="sistemas/sign.html">INTEVIA Sign</a></li><li><a href="sistemas/posvenda.html">Pós-venda</a></li><li><a href="sistemas/leads.html">INTEVIA Leads</a></li><li><a href="sistemas/docs.html">INTEVIA Docs</a></li></ul></div>
       <div><h4>Integrações</h4><ul><li><a href="#integracoes">Sienge</a></li><li><a href="#integracoes">Bancos e Pix</a></li><li><a href="#integracoes">Planilhas</a></li><li><a href="#integracoes">NFS-e e WhatsApp</a></li><li><a href="#documentos">Controle de Documentos</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5583988448878" target="_blank" rel="noopener">(83) 98844-8878</a></li><li><a href="https://instagram.com/intevia.sistemas" target="_blank" rel="noopener">@intevia.sistemas</a></li><li><a href="https://www.intevia.tech" target="_blank" rel="noopener">www.intevia.tech</a></li></ul></div>
     </div>
