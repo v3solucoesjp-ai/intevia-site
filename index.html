@@ -139,7 +139,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .fd-why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
 .fd-why div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--surface)}
 .fd-why b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:800;background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.fd-why span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px;line-height:1.4}
+.fd-why div > span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px;line-height:1.4}
 .fd-cta{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:28px;padding:26px 30px;border-radius:20px;border:1px solid rgba(255,181,71,.35);background:linear-gradient(100deg,rgba(255,181,71,.10),rgba(46,168,255,.08))}
 .fd-cta h3{font-size:1.35rem}
 .fd-cta p{color:var(--muted);margin-top:6px;max-width:44em}
@@ -161,7 +161,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .hero.hx .ctas{margin-top:24px}
 .hx-proof{list-style:none;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:start}
 .hx-proof b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
-.hx-proof span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.hx-proof li > span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:2px}
 .hx-stage{position:relative;padding:6px 40px 30px 0}
 .hx-glow{position:absolute;inset:6% 4% 10% 6%;background:radial-gradient(closest-side,rgba(46,168,255,.45),transparent);filter:blur(30px);z-index:0}
 .hx-win{position:relative;z-index:1;border-radius:16px;overflow:hidden;border:1px solid rgba(94,196,255,.35);background:#0b1626;box-shadow:0 50px 100px -40px rgba(0,0,0,.95),0 0 0 6px rgba(46,168,255,.06),0 0 60px -10px rgba(46,168,255,.45);transform:perspective(1800px) rotateY(-7deg) rotateX(2deg);transform-origin:left center;transition:transform .6s}
@@ -206,7 +206,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 @keyframes hxmq{to{transform:translateX(-100%)}}
 @media (max-width:1100px){.hx-tabs{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:980px){.hx-grid{grid-template-columns:1fr;gap:30px}.hx-stage{padding:0 26px 30px 0}.hx-badge.b1{left:-6px}.hx-win{transform:none}}
-@media (max-width:640px){.hx{padding-top:34px}.hx-proof{grid-template-columns:1fr 1fr 1fr;gap:12px}.hx-proof b{font-size:1.15rem}.hx-proof span{font-size:.74rem}
+@media (max-width:640px){.hx{padding-top:34px}.hx-proof{grid-template-columns:1fr 1fr 1fr;gap:12px}.hx-proof b{font-size:1.15rem}.hx-proof li > span{font-size:.74rem}
   .hx-tabs{grid-template-columns:repeat(6,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:22px}.hx-tab{scroll-snap-align:start}
   .hx-badge{padding:8px 11px}.hx-badge small{display:none}.hx-badge.b2{display:none}.hx-phone{width:27%;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.hx-marquee ul,.hx-badge,.hx-kicker i,.hx-bar em::before{animation:none}.hx-slide img{transition:none;transform:none}}
@@ -579,6 +579,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 </style>
 <link rel="stylesheet" href="assets/interativo.css">
+<link rel="stylesheet" href="assets/celular.css">
 </head>
 <body>
 
@@ -654,6 +655,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
 
     <div class="hx-marquee" aria-label="O que os sistemas fazem"><ul><li>Régua de cobrança no WhatsApp</li><li>Integração oficial com o Sienge</li><li>Mapa de vendas</li><li>Correção, multa e juros automáticos</li><li>Boletos e CNAB</li><li>Conciliação bancária OFX</li><li>Assinatura eletrônica com evidências</li><li>Portal do cliente</li><li>App do técnico offline</li><li>Semáforo de documentos na portaria</li><li>Prospecção na base da Receita</li><li>Painéis da diretoria</li><li>Fluxo de caixa</li><li>Diário de obra</li></ul><ul aria-hidden="true"><li>Régua de cobrança no WhatsApp</li><li>Integração oficial com o Sienge</li><li>Mapa de vendas</li><li>Correção, multa e juros automáticos</li><li>Boletos e CNAB</li><li>Conciliação bancária OFX</li><li>Assinatura eletrônica com evidências</li><li>Portal do cliente</li><li>App do técnico offline</li><li>Semáforo de documentos na portaria</li><li>Prospecção na base da Receita</li><li>Painéis da diretoria</li><li>Fluxo de caixa</li><li>Diário de obra</li></ul></div>
+  </section>
+
+  <!-- RESUMO PARA CELULAR -->
+  <section class="rz" id="resumo" aria-label="Resumo do que a INTEVIA oferece">
+    <div class="wrap">
+      <p class="rz-k">Resumo em 10 segundos</p>
+
+      <div class="rz-box">
+        <h2><span class="rz-ic ok">✓</span>Pronto para usar hoje</h2>
+        <div class="rz-rows"><a class="rz-row" href="sistemas/cob360.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>COB 360 <em>Carro-chefe</em></b><small>Cobrança automática com o Sienge</small></span><span class="rz-go" aria-hidden="true">›</span></a><a class="rz-row" href="sistemas/imob360.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>Imob360</b><small>Vendas, contratos e financeiro da incorporação</small></span><span class="rz-go" aria-hidden="true">›</span></a><a class="rz-row" href="sistemas/docs.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>INTEVIA Docs</b><small>Documentos de obra e portaria</small></span><span class="rz-go" aria-hidden="true">›</span></a><a class="rz-row" href="sistemas/posvenda.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>Pós-venda</b><small>Assistência técnica e garantia</small></span><span class="rz-go" aria-hidden="true">›</span></a><a class="rz-row" href="sistemas/sign.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>INTEVIA Sign</b><small>Assinatura de contratos pelo celular</small></span><span class="rz-go" aria-hidden="true">›</span></a><a class="rz-row" href="sistemas/leads.html"><span class="rz-dot ok"></span><span class="rz-txt"><b>INTEVIA Leads</b><small>Prospecção de empresas para vender</small></span><span class="rz-go" aria-hidden="true">›</span></a></div>
+      </div>
+
+      <div class="rz-box">
+        <h2><span class="rz-ic imp">◷</span>Chegando · em implantação</h2>
+        <a class="rz-row" href="#funcionarios"><span class="rz-dot imp"></span><span class="rz-txt"><b>Funcionários digitais</b><small>Atendente no WhatsApp 24h e assistente que lança vendas no Sienge</small></span><span class="rz-go" aria-hidden="true">›</span></a>
+      </div>
+
+      <div class="rz-box">
+        <h2><span class="rz-ic sm">✚</span>Criamos sob medida</h2>
+        <div class="rz-chips"><a href="#servicos">Sistemas web</a><a href="#servicos">Aplicativos</a><a href="#servicos">Sites</a><a href="#integracoes">Integrações</a><a href="#servicos">Dashboards</a><a href="#servicos">SaaS</a></div>
+      </div>
+
+      <div class="rz-box rz-info">
+        <h2><span class="rz-ic">i</span>Bom saber</h2>
+        <ul>
+          <li><b>COB 360</b> funciona junto com o <b>Sienge</b>. Não usa Sienge? O <b>Imob360</b> faz a gestão e a cobrança sozinho.</li>
+          <li>Os <b>funcionários digitais</b> ainda não estão disponíveis. Entre na lista para os primeiros lugares.</li>
+          <li>Todos funcionam no <b>computador e no celular</b>, e a implantação é feita pela nossa equipe.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <div class="strip">
@@ -1192,6 +1224,10 @@ buildMsg();
 })();
 </script>
 
+<nav class="mbar" aria-label="Ações rápidas">
+  <a class="mbar-wa" href="https://wa.me/5583988448878?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20INTEVIA" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
+  <a class="mbar-dg" href="#diagnostico">Descobrir meu sistema</a>
+</nav>
 <script src="assets/interativo.js" defer></script>
 </body>
 </html>

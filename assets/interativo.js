@@ -101,6 +101,23 @@
     });
   }
 
+  /* 6b. Carrosséis do celular: pontinhos que mostram a posição */
+  $$('.sys, .fd-grid, .pains, .bens, .gallery, .feats, .others').forEach(function (trilho) {
+    var itens = [].slice.call(trilho.children).filter(function (c) { return !c.classList.contains('sys-group'); });
+    if (itens.length < 2) return;
+    var ind = document.createElement('div'); ind.className = 'swipe'; ind.setAttribute('aria-hidden', 'true');
+    ind.innerHTML = itens.map(function () { return '<i></i>'; }).join('') + '<span>deslize para o lado</span>';
+    trilho.parentNode.insertBefore(ind, trilho.nextSibling);
+    var pts = [].slice.call(ind.querySelectorAll('i'));
+    function marca() {
+      var meio = trilho.scrollLeft + trilho.clientWidth / 2, perto = 0, menor = 1e9;
+      itens.forEach(function (it, i) { var d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - meio); if (d < menor) { menor = d; perto = i; } });
+      pts.forEach(function (p, i) { p.classList.toggle('on', i === perto); });
+    }
+    trilho.addEventListener('scroll', function () { requestAnimationFrame(marca); }, { passive: true });
+    marca();
+  });
+
   /* 7. Diagnóstico: indica os sistemas conforme as respostas */
   var dg = document.getElementById('diagnostico');
   if (dg) {

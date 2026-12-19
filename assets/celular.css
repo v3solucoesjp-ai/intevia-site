@@ -1,0 +1,141 @@
+/* Página inicial no celular: direto ao ponto. No computador, o resumo e a barra ficam escondidos. */
+.rz,.mbar,.swipe{display:none}
+
+@media (max-width:640px){
+  /* ---- espaçamentos ---- */
+  .block{padding-block:40px}
+  .head{gap:10px}
+  .head > p,.fd-head p,.hub > div > p{display:none}
+  .head h2,.fd-head h2{font-size:1.65rem;line-height:1.15}
+
+  /* ---- primeira tela ---- */
+  .hero.hx{padding-top:24px}
+  .hero.hx h1{font-size:2.15rem}
+  .hero.hx .lead{font-size:.98rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hero.hx .ctas{margin-top:18px}
+  .hx-proof{margin-top:18px;padding-top:14px}
+  .hx-stage{margin-top:4px}
+  .hx-badge.b1,.hx-tabs{display:none}
+  .hx-marquee{margin-top:22px}
+  .hx-marquee ul{padding:11px 0}
+  .hx-marquee li{font-size:.85rem}
+
+  /* ---- resumo em 10 segundos ---- */
+  .rz{display:block;padding:26px 0 30px;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .rz-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);text-align:center;margin:0 0 14px}
+  .rz-box{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 14px 10px}
+  .rz-box + .rz-box{margin-top:12px}
+  .rz-box h2{display:flex;align-items:center;gap:9px;font-size:1.02rem;margin:0 0 8px}
+  .rz-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#06101D;background:#5EC4FF;flex:none}
+  .rz-ic.ok{background:#2BD49A}.rz-ic.imp{background:#FFB547}.rz-ic.sm{background:#00E0FF}
+  .rz-row{display:flex;align-items:center;gap:11px;padding:10px 4px;text-decoration:none;color:var(--ink);border-top:1px solid rgba(27,49,80,.7)}
+  .rz-box h2 + .rz-row,.rz-rows .rz-row:first-child{border-top:0}
+  .rz-row:active{background:rgba(46,168,255,.08)}
+  .rz-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#2BD49A;box-shadow:0 0 8px #2BD49A}
+  .rz-dot.imp{background:#FFB547;box-shadow:0 0 8px #FFB547}
+  .rz-txt{flex:1;min-width:0}
+  .rz-txt b{display:block;font-family:var(--display);font-size:.95rem}
+  .rz-txt b em{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:#06101D;background:linear-gradient(92deg,#2EA8FF,#00E0FF);border-radius:99px;padding:2px 7px;margin-left:4px;vertical-align:2px}
+  .rz-txt small{display:block;font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:1px}
+  .rz-go{font-size:1.5rem;line-height:1;color:var(--accent-2)}
+  .rz-chips{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:6px}
+  .rz-chips a{font-size:.84rem;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:7px 12px}
+  .rz-info ul{list-style:none;margin:0;padding:0 0 4px;display:grid;gap:8px}
+  .rz-info li{font-size:.86rem;color:var(--muted);line-height:1.45;padding-left:14px;position:relative}
+  .rz-info li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:2px;background:var(--accent-2)}
+  .rz-info li b{color:var(--ink);font-weight:700}
+
+  /* ---- faixa "Atendemos": uma linha que desliza ---- */
+  .strip .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:10px}
+  .strip .wrap::-webkit-scrollbar{display:none}
+  .strip .chips{flex-wrap:nowrap}
+  .strip .chips li{white-space:nowrap}
+
+  /* ---- portfólio: só nome, frase e tela ---- */
+  .sys-card > p,.sys-card ul,.sys-foot > span,.sys-note{display:none}
+  .sys-card{padding:16px}
+  .sys-shot img{max-height:170px;object-fit:cover;object-position:left top}
+  .sys-card.flag .sys-shot img{aspect-ratio:auto;max-height:200px}
+  .sys-foot{margin-top:10px;padding-top:10px}
+
+  /* ---- funcionários digitais ---- */
+  .fd-grid{margin-top:24px;gap:14px}
+  .fd-d,.fd-list{display:none}
+  .fd-phone{height:270px;margin-top:14px}
+  .fd-flow{margin-top:14px}
+  .fd-steps{gap:2px}
+  .fd-steps li span{display:none}
+  .fd-why{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .fd-why div{padding:12px}
+  .fd-why div > span{font-size:.78rem}
+  .fd-cta{margin-top:14px;padding:18px}
+  .fd-cta p{font-size:.88rem}
+
+  /* ---- diagnóstico ---- */
+  .dg-grid{margin-top:18px;gap:14px}
+  .dg-q{padding:14px}
+  .dg-q+.dg-q{margin-top:10px}
+  .dg-q h3{font-size:.98rem}
+  .dg-ops{gap:7px;margin-top:12px}
+  .dg-op{font-size:.84rem;padding:8px 11px}
+
+  /* ---- sob medida: blocos pequenos, 2 por linha ---- */
+  .services{grid-template-columns:1fr 1fr !important;gap:10px}
+  .svc{padding:14px !important;gap:8px}
+  .svc p,.svc ul{display:none}
+  .svc h3{font-size:.92rem;line-height:1.25}
+
+  /* ---- integrações: só a lista ---- */
+  .hub-map{display:none}
+  .int-list{grid-template-columns:1fr 1fr;gap:8px}
+  .int{padding:10px}
+  .int span{display:none}
+
+  /* ---- como trabalhamos e diferenciais ---- */
+  .steps{grid-template-columns:1fr 1fr;gap:14px}
+  .step p{font-size:.84rem}
+  .why{grid-template-columns:1fr 1fr;gap:10px}
+  .why > div p,.stack{display:none}
+  .why > div h3{font-size:.92rem}
+  .band .seal{display:none}
+
+  /* ---- ajustes finos da primeira tela ---- */
+  .hx-kicker{font-size:.66rem;letter-spacing:.08em;padding:6px 11px}
+  .hx-proof{grid-template-columns:auto auto auto;gap:14px}
+  .hx-proof b{white-space:nowrap}
+
+  /* ---- carrosséis de deslizar ---- */
+  .sys,.fd-grid,.pains,.bens,.gallery,.feats,.others{display:flex !important;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sys::-webkit-scrollbar,.fd-grid::-webkit-scrollbar,.pains::-webkit-scrollbar,.bens::-webkit-scrollbar,.gallery::-webkit-scrollbar,.feats::-webkit-scrollbar,.others::-webkit-scrollbar{display:none}
+  .sys > *,.fd-grid > *,.pains > *,.bens > *,.gallery > *,.feats > *,.others > *{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+  .sys > .sys-group{display:none}
+  .sys-card.wide{grid-column:auto}
+     .swipe{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font-size:.78rem;color:var(--muted)}
+  .swipe i{display:block;width:6px;height:6px;border-radius:99px;background:var(--line);transition:all .25s}
+  .swipe i.on{width:18px;background:var(--accent-2)}
+  .fd-card{padding:16px}
+  .fd-card .rv,.sys .rv{transition-delay:0ms !important}
+
+  /* ---- barra de ações fixa ---- */
+  .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:96;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,16,29,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap}
+  .mbar-wa{background:#25D366;color:#06281A;flex:0 0 40%}
+  .mbar-dg{background:linear-gradient(92deg,#2EA8FF,#00E0FF);color:#06101D}
+  body:has(.mbar) .fab{display:none}
+  body:has(.mbar){padding-bottom:72px}
+  body:has(.mbar) .totop{bottom:84px}
+  body:has(.mbar) .dg-pill{bottom:84px}
+}
+
+@media (max-width:640px){
+  /* rodapé: só a marca e o contato */
+  .foot{grid-template-columns:1fr;gap:18px}
+  .foot > div:not(:first-child):not(:last-child){display:none}
+}
+
+@media (max-width:640px){
+  /* páginas dos sistemas */
+  .hero:not(.hx) .lead{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .others > *{flex-basis:62%}
+  .steps li p{font-size:.86rem}
+}
